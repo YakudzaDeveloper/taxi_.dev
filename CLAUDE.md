@@ -7,6 +7,10 @@ alohida nusxa beriladi: o'z boti, o'z bazasi, o'z Vercel loyihasi.
 ## Loyiha nomi va manzil
 - Vercel loyiha nomi: `kegeyli-taksi` → `https://kegeylitaksi.vercel.app` (`kegeyli-taksi.vercel.app` nomi band bo‘lgani uchun)
 - Funksiya hududi: `fra1` (Frankfurt) — Neon bazasi ham Frankfurtda bo'lishi kerak.
+- Bot: @kegeyli_taksi_bot. Ega (ADMIN_IDS): 8713362650.
+- Baza: Vercel → Storage → Neon `kegeyli-taksi-db` (bepul tarif, fra1). `DATABASE_URL` Vercel tomonidan avtomatik qo'yilgan.
+- Vercel loyihasi GitHub'ga ULANMAGAN (avtomatik deploy yo'q) — deploy faqat CLI orqali (pastda).
+  Vercel'dagi alohida `taxi_.dev` loyihasi bu ilovaga aloqasi yo'q (bo'sh `main` shoxini yig'adi).
 
 ## Texnologiyalar
 - Ilova (frontend): Preact + Vite (TypeScript), yengil: asosiy JS ~37 KB (gzip). `src/`

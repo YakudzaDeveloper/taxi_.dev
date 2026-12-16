@@ -1,6 +1,6 @@
 // Namunaviy (demo) ma'lumotlar: 5 haydovchi, 10 safar. Hammasi is_demo = true bilan belgilanadi
 // va admin paneldagi bitta tugma bilan o'chiriladi.
-import { weekStartISO } from '../shared/core.js';
+import { tzDayStart, weekStartISO } from '../shared/core.js';
 
 export type Exec = (text: string, params?: unknown[]) => Promise<any[]>;
 
@@ -27,6 +27,14 @@ const phone = (id: number) => `99890${String(id).slice(-7)}`;
 
 function hoursAgo(h: number): Date {
   return new Date(Date.now() - h * 3600000);
+}
+
+const cap = (d: Date) => new Date(Math.min(d.getTime(), Date.now() - 1000));
+
+/** «Bugungi» namunalar har doim Toshkent bo'yicha bugungi kunga tushsin (tun yarmida ham). */
+function todayAgo(h: number): number {
+  const sinceMidnight = (Date.now() - tzDayStart().getTime()) / 3600000;
+  return Math.min(h, Math.max(0.05, sinceMidnight * 0.8 * (h / 6)));
 }
 
 export async function removeDemo(exec: Exec): Promise<void> {
@@ -88,8 +96,8 @@ export async function addDemo(exec: Exec): Promise<void> {
 
   // ——— 6 ta tuman ichi safari ———
   const local = [
-    { p: 0, d: 0, from: 0, to: 7, km: 3.4, price: 12000, wait: 240, at: 3 },
-    { p: 1, d: 2, from: 5, to: 6, km: 1.5, price: 8000, wait: 0, at: 5 },
+    { p: 0, d: 0, from: 0, to: 7, km: 3.4, price: 12000, wait: 240, at: todayAgo(3) },
+    { p: 1, d: 2, from: 5, to: 6, km: 1.5, price: 8000, wait: 0, at: todayAgo(5) },
     { p: 2, d: 1, from: 11, to: 0, km: 4.2, price: 15500, wait: 0, at: 27 },
     { p: 3, d: 3, from: 1, to: 8, km: 2.9, price: 10500, wait: 420, at: 51 },
     { p: 4, d: 0, from: 9, to: 2, km: 2.2, price: 8500, wait: 0, at: 98 },
@@ -128,11 +136,11 @@ export async function addDemo(exec: Exec): Promise<void> {
         o.cancelled ? 'cancelled' : 'completed',
         o.cancelled ? 'passenger' : null,
         created,
-        o.cancelled ? null : new Date(created.getTime() + 60000),
-        o.cancelled ? null : new Date(created.getTime() + 7 * 60000),
-        o.cancelled ? null : new Date(created.getTime() + 10 * 60000),
-        o.cancelled ? null : new Date(created.getTime() + 22 * 60000),
-        o.cancelled ? new Date(created.getTime() + 2 * 60000) : null,
+        o.cancelled ? null : cap(new Date(created.getTime() + 60000)),
+        o.cancelled ? null : cap(new Date(created.getTime() + 7 * 60000)),
+        o.cancelled ? null : cap(new Date(created.getTime() + 10 * 60000)),
+        o.cancelled ? null : cap(new Date(created.getTime() + 22 * 60000)),
+        o.cancelled ? cap(new Date(created.getTime() + 2 * 60000)) : null,
       ],
     );
     if (drv && !o.cancelled) {
@@ -150,7 +158,7 @@ export async function addDemo(exec: Exec): Promise<void> {
   if (routes.length) {
     const r = (i: number) => routes[i % routes.length];
     const trips = [
-      { d: 0, route: r(0), dir: 'out', at: 6, seats: [1, 1, 1, 1], noShow: -1, night: false },
+      { d: 0, route: r(0), dir: 'out', at: todayAgo(6), seats: [1, 1, 1, 1], noShow: -1, night: false },
       { d: 1, route: r(0), dir: 'in', at: 30, seats: [2, 1, 1], noShow: 2, night: false },
       { d: 2, route: r(1), dir: 'out', at: 74, seats: [1, 1, 2], noShow: -1, night: false },
       { d: 4, route: r(2), dir: 'out', at: 124, seats: [1, 1], noShow: -1, night: true },
@@ -163,7 +171,7 @@ export async function addDemo(exec: Exec): Promise<void> {
       const trip = await exec(
         `insert into trips(driver_id, route_id, direction, depart_at, seats_total, status, full_notified, departed_at, completed_at, created_at, is_demo)
          values ($1,$2,$3,$4,4,'completed',true,$5,$6,$7,true) returning id`,
-        [drv.id, t.route.id, t.dir, depart, new Date(depart.getTime() + 15 * 60000), new Date(depart.getTime() + 75 * 60000), new Date(depart.getTime() - 3 * 3600000)],
+        [drv.id, t.route.id, t.dir, depart, depart, cap(new Date(depart.getTime() + 75 * 60000)), new Date(depart.getTime() - 3 * 3600000)],
       );
       for (let i = 0; i < t.seats.length; i++) {
         const pass = PASSENGERS[(i + t.d) % PASSENGERS.length];
@@ -187,7 +195,7 @@ export async function addDemo(exec: Exec): Promise<void> {
             noShow ? 'no_show' : 'completed',
             price,
             noShow ? 0 : price * seats,
-            noShow ? null : new Date(depart.getTime() + 5 * 60000),
+            noShow ? null : new Date(depart.getTime() - 5 * 60000),
             new Date(depart.getTime() - (2 + i) * 3600000),
           ],
         );
@@ -195,7 +203,7 @@ export async function addDemo(exec: Exec): Promise<void> {
           await exec(`update users set no_show_count = no_show_count + 1 where id = $1`, [pass.id]);
           await exec(
             `insert into complaints(kind, from_user, against_user, booking_id, status, created_at, is_demo) values ('passenger_no_show',$1,$2,$3,'open',$4,true)`,
-            [drv.id, pass.id, b[0].id, new Date(depart.getTime() + 12 * 60000)],
+            [drv.id, pass.id, b[0].id, cap(new Date(depart.getTime() + 12 * 60000))],
           );
         } else if (i < drv.rating.length) {
           await exec(`insert into ratings(from_user, to_user, ref_kind, ref_id, stars, is_demo) values ($1,$2,'booking',$3,$4,true)`, [
