@@ -5,7 +5,7 @@ tuman ichidagi taksi va shaharlararo «odam yig'ish» reyslari. Har bir mijozga 
 alohida nusxa beriladi: o'z boti, o'z bazasi, o'z Vercel loyihasi.
 
 ## Loyiha nomi va manzil
-- Vercel loyiha nomi: `kegeyli-taksi` → `https://kegeyli-taksi.vercel.app`
+- Vercel loyiha nomi: `kegeyli-taksi` → `https://kegeylitaksi.vercel.app` (`kegeyli-taksi.vercel.app` nomi band bo‘lgani uchun)
 - Funksiya hududi: `fra1` (Frankfurt) — Neon bazasi ham Frankfurtda bo'lishi kerak.
 
 ## Texnologiyalar
@@ -23,7 +23,7 @@ alohida nusxa beriladi: o'z boti, o'z bazasi, o'z Vercel loyihasi.
 | `BOT_TOKEN` | BotFather bergan token | ha |
 | `DATABASE_URL` | Neon Postgres manzili (pooled) | ha |
 | `ADMIN_IDS` | Ega(lar)ning Telegram ID si, vergul bilan | ha |
-| `APP_URL` | `https://kegeyli-taksi.vercel.app` | ha |
+| `APP_URL` | `https://kegeylitaksi.vercel.app` | ha |
 | `CRON_SECRET` | tasodifiy uzun satr (cron va setup uchun) | ha |
 | `TELEGRAM_MOCK` | `1` — faqat mahalliy test (Telegram'ga yubormaydi) | yo'q |
 
@@ -35,9 +35,9 @@ npm run build
 npx vercel link --yes --project kegeyli-taksi
 npx vercel env add BOT_TOKEN production   # va boshqalar
 npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
-curl "https://kegeyli-taksi.vercel.app/api/setup?key=$CRON_SECRET"   # webhook, menyu tugmasi, tavsif
+curl "https://kegeylitaksi.vercel.app/api/setup?key=$CRON_SECRET"   # webhook, menyu tugmasi, tavsif
 ```
-Deploydan keyin test: `BASE=https://kegeyli-taksi.vercel.app BOT_TOKEN=... ADMIN_ID=... npx tsx scripts/e2e.ts`
+Deploydan keyin test: `BASE=https://kegeylitaksi.vercel.app BOT_TOKEN=... ADMIN_ID=... npx tsx scripts/e2e.ts`
 (sinov foydalanuvchilari 9800000000xx ID larida yaratiladi va oxirida o'chiriladi; ularga Telegram xabari yuborilmaydi).
 
 ## Mahalliy ishga tushirish

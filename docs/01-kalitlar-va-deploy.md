@@ -16,7 +16,7 @@ Vercel'ning bepul tarifida Cron kuniga faqat 1 marta ishlaydi. Jo'nashdan 30 va 
 2. **Dashboard** → **CREATE CRONJOB** tugmasini bosing.
 3. **Title:** `Kegeyli Taksi`
 4. **URL:** men deploydan keyin beradigan manzil, masalan:
-   `https://kegeyli-taksi.vercel.app/api/cron?key=MAXFIY_KALIT`
+   `https://kegeylitaksi.vercel.app/api/cron?key=MAXFIY_KALIT`
 5. **Execution schedule:** **Every 1 minute(s)** ni tanlang.
 6. **CREATE** ni bosing. Tamom.
 

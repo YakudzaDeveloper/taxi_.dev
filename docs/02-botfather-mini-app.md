@@ -5,15 +5,15 @@
 > ro'yxatdan o'tish uchun: shunda `t.me/BOT/taksi` ko'rinishidagi havola paydo bo'ladi va uni
 > reklamada, Instagramda, e'lonlarda tarqatish mumkin.
 
-Ilova manzili: **https://kegeyli-taksi.vercel.app** (men deploydan keyin aniq manzilni yozaman).
+Ilova manzili: **https://kegeylitaksi.vercel.app** (men deploydan keyin aniq manzilni yozaman).
 
 ## 1. Menyu tugmasini tekshirish (ixtiyoriy)
 1. Telegram'da **@BotFather** ni oching.
 2. `/mybots` deb yozing → o'z botingizni bosing.
 3. **Bot Settings** → **Menu Button** ni bosing.
-4. U yerda `https://kegeyli-taksi.vercel.app` turgan bo'lishi kerak. Agar yo'q bo'lsa:
+4. U yerda `https://kegeylitaksi.vercel.app` turgan bo'lishi kerak. Agar yo'q bo'lsa:
    - **Configure menu button** (yoki «Edit menu button URL») ni bosing,
-   - manzilni yuboring: `https://kegeyli-taksi.vercel.app`
+   - manzilni yuboring: `https://kegeylitaksi.vercel.app`
    - tugma nomini yuboring: `🚕 Taksi`
 
 ## 2. Mini App yaratish (havola uchun)
@@ -25,7 +25,7 @@ Ilova manzili: **https://kegeyli-taksi.vercel.app** (men deploydan keyin aniq ma
 5. **Photo** so'raladi → 640×360 o'lchamdagi rasm yuboring (logotip yoki taksi surati).
    Rasm bo'lmasa, istalgan chiroyli taksi rasmini yuboring — keyin almashtirsa bo'ladi.
 6. **GIF** so'raladi → `/empty` deb yozing (kerak emas).
-7. **Web App URL** so'raladi → `https://kegeyli-taksi.vercel.app` ni yuboring.
+7. **Web App URL** so'raladi → `https://kegeylitaksi.vercel.app` ni yuboring.
 8. **Short name** so'raladi → `taksi` deb yozing (faqat lotin harflari).
 9. BotFather havolani beradi: `https://t.me/BOTINGIZ_NOMI/taksi` — shu havolani tarqating.
 
