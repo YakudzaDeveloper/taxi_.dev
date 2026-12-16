@@ -1,0 +1,33 @@
+{
+  "name": "kegeyli-taksi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "tsx scripts/dev-server.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.app.json",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.1",
+    "exceljs": "^4.4.0",
+    "hono": "^4.13.27",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.20",
+    "@hono/node-server": "^1.19.20",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "preact": "^10.29.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
